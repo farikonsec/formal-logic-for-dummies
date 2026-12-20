@@ -1,8 +1,8 @@
-# Logic Quest
+# Formal Logic for Dummies
 
-[Play Logic Quest](https://farikonsec.github.io/logic-quest/) · [Open the Python lab](https://farikonsec.github.io/logic-quest/#python)
+[Play Formal Logic for Dummies](https://farikonsec.github.io/formal-logic-for-dummies/) · [Open the Python lab](https://farikonsec.github.io/formal-logic-for-dummies/#python)
 
-Logic Quest is a browser game for learning formal logic from scratch. Start by proving why one apple plus one apple makes two. Then use the same reasoning to check Python programs.
+Formal Logic for Dummies is a browser game for learning formal logic from scratch. Start by proving why one apple plus one apple makes two. Then use the same reasoning to check Python programs.
 
 Across 18 levels and 90 challenges, you can build proofs, fill in truth tables, and find examples that break a claim. In one puzzle, a transfer keeps the total number of coins the same but leaves one account below zero. Can you write a rule that prevents that?
 
