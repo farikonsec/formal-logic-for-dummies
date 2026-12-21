@@ -2,9 +2,9 @@
 
 [Play Formal Logic for Dummies](https://farikonsec.github.io/formal-logic-for-dummies/) · [Open the Python lab](https://farikonsec.github.io/formal-logic-for-dummies/#python)
 
-Formal Logic for Dummies is a browser game for learning formal logic from scratch. Start by proving why one apple plus one apple makes two. Then use the same reasoning to check Python programs.
+A camera takes two photos a minute apart. Each shows one apple. What would you need to know before you could count two different apples?
 
-Across 18 levels and 90 challenges, you can build proofs, fill in truth tables, and find examples that break a claim. In one puzzle, a transfer keeps the total number of coins the same but leaves one account below zero. Can you write a rule that prevents that?
+Formal Logic for Dummies is a browser game about what follows from the facts you have. Across 18 levels and 90 challenges, you’ll build a proof of `1 + 1 = 2`, find a test that misses a Fibonacci bug, and work out how a transfer can preserve the total while leaving an account overdrawn.
 
 The **Symbol book** explains unfamiliar signs and lets you hear their names. The **Python lab** runs editable code in your browser with MicroPython. You can check individual examples or prove simple rules about integer arithmetic. The proof checker supports a limited set of expressions.
 
