@@ -329,15 +329,27 @@ i.openLine{background:#1b48c1}i.fanLine{background:#1f9d6b}i.flameLine{backgroun
 .ask{margin-top:18px}
 .rules.parts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rule.fail{border-color:#d1452f;background:#fff1ec}.rule.fail small{color:#a13729}
-.chain{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
-.chain li{display:flex;gap:12px;padding:10px 14px;border-radius:12px;background:#edfcf5;overflow-wrap:anywhere;font:600 15px/1.5 var(--mono)}
-.chain b{display:block;font:800 17px/1.4 Nunito,sans-serif}
-.chain svg{width:20px;height:20px;flex:none;margin-top:3px;color:#1f9d6b}
 .verify .actions{flex-wrap:wrap}
 @media(max-width:600px){#engineView{height:200px}.throttle{padding:10px 14px;gap:9px;flex-wrap:wrap}.throttle output{min-width:0;width:100%;text-align:left}.stops{padding:8px 4px;gap:0}.stops button{font-size:12px;line-height:1.2;letter-spacing:-.4px}.stops button:not(.here){color:transparent;font-size:0}.checks{grid-template-columns:1fr}.rules.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.turnTip{display:none}}
 .verify{overflow:clip}
 h1 .model{display:inline-block;margin-left:6px;padding:4px 12px;border-radius:10px;background:var(--ink);color:#ffda35;font:700 .55em/1.3 var(--mono);letter-spacing:0;vertical-align:middle}
 a.textbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;color:var(--ink)}
+.grand{list-style:none;margin:16px 0 0;padding:10px;border-radius:14px;background:#101b38;display:grid;gap:2px}
+.grand li{border-radius:10px;scroll-margin:min(48vh,440px) 0 20px}
+.grand button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:10px;color:#fff;font:700 18px/1.45 var(--mono);overflow-wrap:anywhere}
+.grand button:hover,.grand .open{background:#22315c}
+.grand button:focus-visible{outline:3px solid #ffda35;outline-offset:-3px}
+.grand button span{flex:1;min-width:0}
+.grand i{width:16px;flex:none;font-style:normal;color:#ffda35}
+.grand .read button{color:#a9f0cd}
+.grand svg{width:18px;height:18px;flex:none}
+.grand p{margin:0;padding:0 14px 12px 38px;color:#dbe5ff;font-size:17px;line-height:1.5}
+.grand p b{color:#ffda35}
+.count{font-weight:800;color:var(--muted)}
+.qed{margin:18px 0;padding:26px 16px;border-radius:14px;background:#101b38;color:#ffda35;text-align:center;font:800 clamp(24px,5vw,40px)/1.3 var(--mono);animation:fold .7s ease-out}
+@keyframes fold{from{transform:scaleY(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.qed{animation:none}}
+@media(max-width:600px){.grand{padding:6px}.grand button{font-size:15px;padding:9px 8px;gap:6px}.grand p{padding:0 10px 12px 30px;font-size:16px}}
 </style></head><body><header></header><main></main><div id="live" aria-live="polite"></div><noscript>Enable JavaScript to play Formal Logic for Dummies.</noscript><script type="text/plain" id="engine3d">var Engine3D=(()=>{var xa=Object.defineProperty;var cu=Object.getOwnPropertyDescriptor;var hu=Object.getOwnPropertyNames;var uu=Object.prototype.hasOwnProperty;var du=(i,t)=>{for(var e in t)xa(i,e,{get:t[e],enumerable:!0})},fu=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of hu(t))!uu.call(i,s)&&s!==e&&xa(i,s,{get:()=>t[s],enumerable:!(n=cu(t,s))||n.enumerable});return i};var pu=i=>fu(xa({},"__esModule",{value:!0}),i);var A0={};du(A0,{create:()=>w0});/**
  * @license
  * Copyright 2010-2025 Three.js Authors
@@ -5343,6 +5355,22 @@ const stops=[
 ]
 const engineTotal=stops.length
 let engineDone=0
+// The whole proof as one formula. Each entry has its stop, name, formula and plain meaning.
+const grand=[
+ [0,'The promise','∀ pilot : □ (','Whatever the pilot does, at every moment, everything inside the brackets is true. ∀ means “for every” and □ means “always.”'],
+ [1,'Fan','130·N² ≥ 122.3·N²','The fan heats the air by at least the minimum the second law allows.'],
+ [2,'Compressor','420·M² ≥ 0.8752·(292.15 + 130·N²)·M²','The compressor does too, even though its air arrives already warmed by the fan. 292.15 is room temperature, counted from absolute zero.'],
+ [3,'Combustor','p·(1 − 0.05·M²) ≤ p','The pressure coming out of the flame is never more than the pressure p going in.'],
+ [4,'Core shaft','370·1.148·M² ≥ 420·1.005·M²','The front turbine collects enough energy to turn the compressor. 1.148 and 1.005 are the energy in each degree of hot gas and of air.'],
+ [4,'Fan shaft','205·1.148·N² ≥ 1.76·130·1.005·N²','The rear turbines collect enough to turn the fan. The 1.76 is there because the fan also pushes the bypass air.'],
+ [5,'Afterburner','F grows → lit ∧ past MIL ∧ N > 0.92 ∧ M > 0.96','If the afterburner flame F is growing, all four safety checks have passed.'],
+ [6,'Nozzle','0 ≤ 52 − 37·N + 67·F ≤ 100 )','The opening the controls ask for is one the petals can reach. The last bracket closes the promise.']
+]
+function grandFormula(){
+ if(eng.folded)return '<h2 id="engineHead">You proved it</h2><p class="lead">Eight lines, seven stops, one sentence.</p><div class="qed">Engine works <span aria-label="proof finished">∎</span></div><p class="lead">The square ∎ means “proof finished.” Mathematicians put it at the end when there is nothing left to show.</p>'
+ return '<h2 id="engineHead">You just proved this</h2><p class="lead">It looks impossible, but you have already met every line. Tap each one to see what it says.</p><ol class="grand">'+grand.map(([,name,math,plain],i)=>'<li class="'+(eng.read.has(i)?'read':'')+(eng.line===i?' open':'')+'"><button data-eng="line:'+i+'" aria-expanded="'+(eng.line===i)+'"><i aria-hidden="true">'+(i>1?'∧':'')+'</i><span>'+esc(math)+'</span>'+(eng.read.has(i)?icon('check'):'')+'</button>'+(eng.line===i?'<p><b>'+name+'</b> '+plain+'</p>':'')+'</li>').join('')+'</ol><p class="how">N is fan speed, M is core speed and F is the afterburner flame, each from 0 to 1.</p>'
+}
+function openFinale(){Object.assign(eng,{finale:true,folded:false,read:new Set(),line:-1,look:0,sim:steadyRun(.5)});eng.off.clear();engine3D?.aim(0)}
 let eng=null,engine3D=null,engineFrame=0,failed3D=false
 const phaseNames={see:'Look',claim:'Claim',test:'Try to break it',repair:'Repair',prove:'Prove'}
 const phasesOf=s=>['see','claim','test',...(s.repair?['repair']:[]),'prove']
@@ -5364,7 +5392,7 @@ function openStop(i,phase=0){
 }
 function enginePage(){
  if(!eng)openStop(Math.min(engineDone,engineTotal-1))
- if(engineDone===engineTotal&&!eng.revisit)eng.finale=true
+ if(engineDone===engineTotal&&!eng.revisit&&!eng.finale)openFinale()
  main.innerHTML='<div class="top"><div><div class="label">'+sprite('flag')+'Final project</div><h1>Verify the F-16 engine <span class="model">F110</span></h1></div><button class="textbtn" data-go="map">'+icon('arrow-left')+'Level map</button></div><section class="panel verify"><div class="rig"><div class="cell"><div id="engineView"></div><div class="tag" id="engineTag"></div><div class="turnTip">Drag to look around</div></div><div class="throttle"><button class="small" id="starter" data-eng="start" hidden></button><label for="lever">Throttle</label><input type="range" id="lever" min="0" max="100" value="'+Math.round(eng.sim.throttle*100)+'"><output id="leverText"></output></div></div><nav class="stops" aria-label="Engine stops"></nav><div class="task" id="engineTask"></div><div class="actions" id="engineActions"></div></section>'
  $('#lever').oninput=e=>{eng.sim.throttle=e.target.value/100;eng.tries.add(+e.target.value);liveEngine()}
  mountEngine();engineView()
@@ -5386,7 +5414,7 @@ function mountEngine(){
  host.innerHTML=''
  if(engine3D){host.append(engine3D.el);engine3D.el.setAttribute('role','img');engine3D.el.setAttribute('aria-label','3D cutaway of the F110 engine')}
  else {host.innerHTML='<canvas id="flat" role="img" aria-label="Cutaway drawing of the F110 engine"></canvas>';$('.turnTip').hidden=true}
- if(engine3D){engine3D.fit(host.clientWidth,host.clientHeight);engine3D.aim(eng.finale?0:eng.stop,true)}
+ if(engine3D){engine3D.fit(host.clientWidth,host.clientHeight);engine3D.aim(eng.finale?eng.look:eng.stop,true)}
  cancelAnimationFrame(engineFrame)
  let last=performance.now(),angle=0
  const tick=now=>{
@@ -5396,7 +5424,7 @@ function mountEngine(){
   engineStep(eng.sim,dt);watchEngine()
   const area=host.getBoundingClientRect();if(area.bottom<0||area.top>innerHeight)return
   const s=eng.sim,still=matchMedia('(prefers-reduced-motion: reduce)').matches,d=physics(s.fan,s.core,s.fire,s.boost,levers())
-  const part=eng.finale?0:eng.stop,off=[...eng.off],bad=eng.finale||eng.stop===0?off:['test','repair'].includes(testing())&&broken(s.throttle)&&!eng.fixed?[eng.stop]:[]
+  const part=eng.finale?eng.look:eng.stop,off=[...eng.off],bad=eng.finale||eng.stop===0?off:['test','repair'].includes(testing())&&broken(s.throttle)&&!eng.fixed?[eng.stop]:[]
   if(engine3D){
    const spool=.75*s.fan+.25*s.core,mach=[.42*s.fan,.275*s.core,.165*s.core,.34*s.core,.38*spool,(.235+.185*s.boost)*spool]
    engine3D.fit(host.clientWidth,host.clientHeight);engine3D.mark(part,bad,engineDone)
@@ -5417,9 +5445,9 @@ function watchEngine(){
  if(now<nextReading)return
  nextReading=now+100
  if(eng.stop===6){eng.trail.push([s.open,s.fan*100,s.boost*100]);if(eng.trail.length>120)eng.trail.shift()}
- const d=physics(s.fan,s.core,s.fire,s.boost,levers()),i=eng.finale?0:eng.stop
+ const d=physics(s.fan,s.core,s.fire,s.boost,levers()),i=eng.finale?eng.look:eng.stop
  const text=i===0?'Fan '+Math.round(s.fan*100)+'% · Core '+Math.round(s.core*100)+'%':i===6?'Opening '+Math.round(s.open)+'%':Math.round(d.temp[[0,0,1,2,4,5][i]])+' °C · '+d.pressure[[0,0,1,2,4,5][i]].toFixed(1)+' bar'
- const html='<b>'+(eng.finale?'The whole engine':stops[i].part)+'</b>'+text
+ const html='<b>'+stops[i].part+'</b>'+text
  if($('#engineTag').innerHTML!==html)$('#engineTag').innerHTML=html
  if(stops[eng.stop].live&&testing()==='test')liveEngine()
 }
@@ -5461,8 +5489,9 @@ function engineView(focus){
  let body='',action=''
  const nextButton=(label,act)=>'<button class="primary" data-eng="'+act+'">'+label+icon('arrow-right')+'</button>'
  if(eng.finale){
-  body='<h2 id="engineHead">Every link holds</h2><p class="lead">Six rules, joined by ∧, give the promise you started with. In this model, at every throttle setting, every part obeys its rule.</p><ol class="chain">'+stops.slice(1).map(x=>'<li>'+icon('check')+'<div><b>'+x.name+'</b>'+esc(x.claim.line)+'</div></li>').join('')+'</ol><div class="takeaway"><b>What this proves</b><div>The equations in the simulator cannot break these six rules. The heat, pressure and energy rules cover steady running. The afterburner and nozzle rules cover every frame of the controls. The Z3 theorem prover checked the same claims, and you can <a href="'+proofURL+'" target="_blank" rel="noopener">run its file yourself</a>.</div></div><div class="takeaway"><b>What it doesn’t prove</b><div>A real F110 is metal. This is a simple model with rounded, public numbers and no wear, icing or bird strikes. We also assumed exact arithmetic and left out bearing friction. A proof shows that the model keeps its promise. Only testing shows that the model matches the engine, and real engine makers need both.</div></div>'
-  action='<a class="textbtn" href="'+simulatorURL+'" target="_blank" rel="noopener">'+icon('external-link')+'Full simulator</a>'+nextButton('Back to the map','map')
+  body=grandFormula()+'<div class="takeaway"><b>What this proves</b><div>The equations in the simulator cannot break these six rules. The heat, pressure and energy rules cover steady running. The afterburner and nozzle rules cover every frame of the controls. The Z3 theorem prover checked the same claims, and you can <a href="'+proofURL+'" target="_blank" rel="noopener">run its file yourself</a>.</div></div><div class="takeaway"><b>What it doesn’t prove</b><div>A real F110 is metal. This is a simple model with rounded, public numbers and no wear, icing or bird strikes. We also assumed exact arithmetic and left out bearing friction. A proof shows that the model keeps its promise. Only testing shows that the model matches the engine, and real engine makers need both.</div></div>'
+  const link='<a class="textbtn" href="'+simulatorURL+'" target="_blank" rel="noopener">'+icon('external-link')+'Full simulator</a>'
+  action=eng.folded?'<button class="textbtn" data-eng="unfold">'+icon('rotate-ccw')+'Read it again</button>'+nextButton('Back to the map','map'):link+(eng.read.size===grand.length?nextButton('Finish the proof','fold'):'<span class="count">'+eng.read.size+' of '+grand.length+' decoded</span>')
  }else{
   body='<ol class="phases">'+phases.map((p,i)=>'<li class="'+(i<eng.phase||eng.done?'past':i===eng.phase?'now':'')+'">'+phaseNames[p]+'</li>').join('')+'</ol><h2 id="engineHead">'+s.title+'</h2>'
   const claimLine='<div class="claimLine"><small>Claim</small>'+esc(s.claim.line)+'</div>'
@@ -5510,6 +5539,16 @@ function engineAct(what){
   else Object.assign(sim,{lit:true,elapsed:0})
   return liveEngine()
  }
+ if(act==='line'){
+  const i=+value
+  if(eng.line===i)eng.line=-1
+  else{eng.line=i;eng.read.add(i);if(eng.look!==grand[i][0]){eng.look=grand[i][0];engine3D?.aim(eng.look)}announce(grand[i][1]+'. '+grand[i][3])}
+  engineView('[data-eng="line:'+i+'"]')
+  return $('.grand .open')?.scrollIntoView({block:'nearest',behavior:'instant'})
+ }
+ // The finished proof lights the afterburner.
+ if(act==='fold'){Object.assign(eng,{folded:true,look:0});sim.throttle=1;engine3D?.aim(0);engineView(true);return announce('Engine works. Proof finished.')}
+ if(act==='unfold'){openFinale();return engineView(true)}
  if(act==='back')return enter(eng.phase-1)
  if(act==='next'){
   const next=phases[eng.phase+1]
@@ -5563,7 +5602,7 @@ function engineAct(what){
   return tell(s.repaired,'good','#engineActions .primary')
  }
  if(act==='onward'){
-  if(eng.stop===engineTotal-1){eng.finale=true;eng.off.clear();eng.sim=steadyRun(1);engine3D?.aim(0);$('#lever').value=100;return engineView(true)}
+  if(eng.stop===engineTotal-1){openFinale();return engineView(true)}
   openStop(eng.stop+1);eng.revisit=true;$('#lever').value=Math.round(eng.sim.throttle*100);engineView(true)
  }
 }
